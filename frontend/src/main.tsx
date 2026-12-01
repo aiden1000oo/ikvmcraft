@@ -509,37 +509,6 @@ function Launcher(
 			</p>
 			<h2>Authentication</h2>
 			<div class="auth">
-				<Button type="normal" icon="left" on:click={deauth}>
-					<Icon icon={iconLogout} />
-					Log Out
-				</Button>
-				<div>
-					{use(this.authState).map((x) => {
-						if (x.type === "loading") return <span>Loading auth state...</span>;
-						else if (x.type === "ready")
-							return (
-								<Button type="primary" icon="left" on:click={auth}>
-									<Icon icon={iconLogin} />
-									Log In
-								</Button>
-							);
-						else if (x.type === "done")
-							return <span>Logged in as {x.name}</span>;
-						else if (x.type === "authing")
-							return (
-								<div>
-									<div>
-										Log in at{" "}
-										<a href={x.url} target="_blank">
-											{x.url}
-										</a>
-									</div>
-									<img class="qr" src={x.qr} />
-								</div>
-							);
-						else if (x.type === "error") return <span>Error: {x.error}</span>;
-					})}
-				</div>
 			</div>
 			<h2>Play</h2>
 			<div class="settings">
