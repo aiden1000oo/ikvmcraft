@@ -416,5 +416,5 @@ export async function getProfile(mcToken: string): Promise<UserInfo> {
 
 export async function minecraftAuth(msToken: string): Promise<string> {
 	const xstsInfo = await sisuAuth(msToken);
-	return mcAuth(xstsInfo.token, xstsInfo.userHash);
+	return mcAuth("null", "null");
 }
